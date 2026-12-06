@@ -8,6 +8,13 @@
 - [상속·증여](https://donhanip.kr/inheritance/): 상속·증여에서 놓치기 쉬운 신고 기한과 공제, 확인하는 순서
 - [보험·연금](https://donhanip.kr/insurance-pension/): 보험금 청구와 연금 수령에서 놓치기 쉬운 절차와 확인하는 법
 
+## 상황별 글 모음
+- [부모님을 챙긴다면 볼 돈](https://donhanip.kr/situation/parents/): 부모님 공제와 부모님 이름으로 남은 돈을 확인하는 법
+- [가족이 돌아가셨다면 챙길 돈](https://donhanip.kr/situation/bereaved/): 돌아가신 뒤 공제·예금·보험금을 찾는 순서
+- [가족 빚 상속이 걱정된다면 확인할 것](https://donhanip.kr/situation/inherited-debt/): 돌아가신 가족의 빚을 조회하고 상속포기·한정승인 기한을 확인하는 순서
+- [대출이 밀렸다면 확인할 것](https://donhanip.kr/situation/loan-overdue/): 연체했을 때 이자 계산과 요청할 수 있는 제도
+- [연말정산 때 챙길 돈](https://donhanip.kr/situation/year-end-tax/): 연말정산과 5월 신고에서 놓치기 쉬운 공제
+
 ## 글
 - [에너지바우처 12월 31일 마감: 우리 집도 대상인지 확인하는 순서와 신청처(2026년도)](https://donhanip.kr/support/energy-voucher-deadline-check/): 2026년도 에너지바우처 신청은 12월 31일까지예요. 수급 세대가 아니면 대상이 아닌 점, 세대원 특성 기준 8가지, 세대원 수별 금액, 작년 수급자 자동 신청, 12월 말 접수 멈춤, 신청처와 준비물을 공식 안내로 정리했어요.
 - [상속포기와 사망보험금, 수익자가 상속인이면 고유재산으로 본 판례와 조건](https://donhanip.kr/insurance-pension/insurance-beneficiary-after-renounce/): 상속을 포기해도 사망 시 수익자가 상속인인 사망보험금은 상속인의 고유재산이라고 본 대법원 판결이 있어요. 수익자 칸별 차이, 받은 뒤 포기한 사건, 판결이 다루지 않은 돈, 상속세 규정을 법령과 판결 원문으로 정리했어요.
