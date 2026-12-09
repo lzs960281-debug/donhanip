@@ -1,0 +1,113 @@
+name: Taesik Cloud Patrol (Donhanip)
+
+on:
+  schedule:
+    # 매일 한국시간 08:00 (UTC 23:00) 및 20:00 (UTC 11:00) 무인 순찰
+    - cron: '0 23 * * *'
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: taesik-patrol-donhanip
+  cancel-in-progress: true
+
+jobs:
+  patrol:
+    name: Donhanip Live Health & Tools Patrol
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Wait briefly after push for GitHub Pages propagation
+        if: github.event_name == 'push'
+        run: sleep 25
+
+      - name: Run zero-dependency live patrol (11 endpoints)
+        shell: python3 {0}
+        run: |
+          import os
+          import sys
+          import time
+          import urllib.error
+          import urllib.request
+          from datetime import datetime, timedelta, timezone
+
+          KST = timezone(timedelta(hours=9))
+          UA = "TaesikCloudPatrol/2.4 (+https://donhanip.kr/)"
+
+          TARGETS = [
+              ("돈 한입 메인", "https://donhanip.kr/", "돈 한입"),
+              ("무료 도구 허브", "https://donhanip.kr/tools/", "계산기"),
+              ("1호 IRP 연금 계산기", "https://donhanip.kr/tools/irp-tax-calculator/", "IRP"),
+              ("2호 생애최초 취득세 계산기", "https://donhanip.kr/tools/first-home-tax-calculator/", "취득세"),
+              ("3호 자녀세액공제 계산기", "https://donhanip.kr/tools/child-tax-credit-calculator/", "자녀세액공제"),
+              ("4호 30초 세금 진단기", "https://donhanip.kr/tools/tax-checkup/", "진단"),
+              ("5호 퇴직금·퇴직소득세 계산기", "https://donhanip.kr/tools/retirement-tax-calculator/", "퇴직소득세"),
+              ("6호 프리랜서 3.3% 환급 예상기", "https://donhanip.kr/tools/freelancer-33-refund-calculator/", "3.3%"),
+              ("사이트맵 XML", "https://donhanip.kr/sitemap.xml", "<urlset"),
+              ("AI 안내 llms.txt", "https://donhanip.kr/llms.txt", "donhanip.kr"),
+              ("크롤러 robots.txt", "https://donhanip.kr/robots.txt", "Sitemap:"),
+          ]
+
+          rows = []
+          failures = []
+
+          for label, url, needle in TARGETS:
+              t0 = time.perf_counter()
+              status = 0
+              ok = False
+              note = ""
+              for attempt in range(2):
+                  try:
+                      req = urllib.request.Request(url, headers={"User-Agent": UA, "Cache-Control": "no-cache"})
+                      with urllib.request.urlopen(req, timeout=15) as resp:
+                          status = resp.status
+                          body = resp.read().decode("utf-8", errors="ignore")
+                          hit = needle in body
+                          ok = (status == 200 and hit)
+                          note = "OK" if ok else f"HTTP {status} (시그니처 미검출)"
+                          if ok:
+                              break
+                  except urllib.error.HTTPError as e:
+                      status = e.code
+                      note = f"HTTP {e.code}"
+                  except Exception as e:
+                      note = type(e).__name__
+                  if attempt == 0:
+                      time.sleep(2)
+              ms = round((time.perf_counter() - t0) * 1000.0, 1)
+              rows.append((label, url, status, ms, ok, note))
+              if not ok:
+                  failures.append(f"{label} ({url}): {note}")
+              print(f"[{'OK' if ok else 'FAIL'}] {label:22s} | HTTP {status} | {ms:6.1f}ms | {note}")
+
+          now_kst = datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S KST")
+          ok_cnt = sum(1 for r in rows if r[4])
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              lines = [
+                  f"## 돈 한입 클라우드 무인 순찰 리포트 ({now_kst})",
+                  f"- 결과: **{ok_cnt}/{len(rows)} 정상** · 실패 **{len(failures)}건**",
+                  "",
+                  "| 대상 | HTTP | 응답속도 | 상태 |",
+                  "|---|---:|---:|---|",
+              ]
+              for label, url, status, ms, ok, note in rows:
+                  badge = "PASS" if ok else f"FAIL ({note})"
+                  lines.append(f"| [{label}]({url}) | {status} | {ms}ms | {badge} |")
+              with open(summary_path, "a", encoding="utf-8") as sf:
+                  sf.write("\n".join(lines) + "\n")
+
+          if failures:
+              print("\n[ALERT] 순찰 실패 항목:")
+              for f in failures:
+                  print(" -", f)
+              sys.exit(1)
+
+          print(f"\nDONHANIP_PATROL=OK ({ok_cnt}/{len(rows)}, {now_kst})")
