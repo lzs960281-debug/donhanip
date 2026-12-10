@@ -20,6 +20,12 @@
 - [생애최초 주택 취득세 감면 계산기 (2026년)](https://donhanip.kr/tools/first-home-tax-calculator/): 2028년 말까지 연장된 생애최초 주택 취득세 감면(일반 200만 원·소형 비아파트·인구감소지역 300만 원) 계산기
 - [연말정산 자녀세액공제 계산기 (2026년 귀속)](https://donhanip.kr/tools/child-tax-credit-calculator/): 2026년 귀속 만 9세 이상(2016년생 이전) 자녀·손자녀 기본공제(25·55·95만~)와 출산·입양 추가공제(30·50·70만) 및 결과 카드 PNG 공유 계산기
 
+## AI 에이전트용 공개 MCP 서버 (무상태 · 0원)
+- 엔드포인트(Streamable HTTP POST /mcp · JSON-RPC 2.0): https://donhanip-mcp.live-counter.workers.dev/mcp
+- 디스커버리 카드(GET /.well-known/mcp.json): https://donhanip-mcp.live-counter.workers.dev/.well-known/mcp.json
+- 제공 도구 8종 (`readOnlyHint: true`, `openWorldHint: false`, 웹 계산기와 1원 오차 0건): `calc_car_tax_annual`, `calc_irp_pension_tax`, `calc_first_home_acq_tax`, `calc_child_tax_credit`, `diagnose_missed_tax`, `calc_retirement_tax`, `calc_freelancer_33_refund`, `calc_golden_holiday_2027`
+- 사람용 계산기 허브 및 법령 안내: https://donhanip.kr/tools/
+
 ## 상황별 글 모음
 - [부모님을 챙긴다면 볼 돈](https://donhanip.kr/situation/parents/): 부모님 공제와 부모님 이름으로 남은 돈을 확인하는 법
 - [가족이 돌아가셨다면 챙길 돈](https://donhanip.kr/situation/bereaved/): 돌아가신 뒤 공제·예금·보험금을 찾는 순서
