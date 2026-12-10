@@ -1,0 +1,35 @@
+{
+  "schema": "taesik.monetization.v1",
+  "web": {
+    "ads": "adsense",
+    "iap": "none",
+    "interstitial_min_gap_sec": 120
+  },
+  "android": {
+    "ads": "admob",
+    "iap": "play_billing",
+    "interstitial_min_gap_sec": 120,
+    "rewarded_only_on_user_tap": true,
+    "ad_free_sku_krw": 2900
+  },
+  "ios": {
+    "ads": "admob",
+    "iap": "storekit",
+    "att_prompt_required": true,
+    "ad_free_sku_krw": 2900
+  },
+  "toss": {
+    "ads": "toss_sdk",
+    "iap": "toss_sdk"
+  },
+  "steam": {
+    "ads": "none",
+    "iap": "steamworks"
+  },
+  "all": {
+    "no_self_click_prompt": true,
+    "digital_goods_external_payment": false,
+    "min_age": 14,
+    "adsense_in_app_webview_forbidden": true
+  }
+}
