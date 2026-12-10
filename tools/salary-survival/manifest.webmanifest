@@ -1,0 +1,20 @@
+{
+  "name": "내 월급의 마지막 30일 — AI태식이네",
+  "short_name": "월급 30일 생존",
+  "description": "세후 월급으로 30일을 버텨라! 2026 세법·직장인 현실 공감 2지선다 생존 시뮬레이터 및 9:16·1:1 결과 카드 생성기",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080d18",
+  "theme_color": "#0b1528",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

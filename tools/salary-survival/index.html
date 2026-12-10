@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>내 월급의 마지막 30일 — 직장인 생존 시뮬레이터 | AI태식이네</title>
+  <meta name="description" content="세후 월급으로 Day 1부터 Day 30까지 살아남아라! 청첩장·야근 택시·보일러 동파·2026 연말정산 절세 선택지로 생존 등급(S~F)을 겨루고 9:16 인스타 스토리 카드를 바로 저장하세요.">
+  <meta name="theme-color" content="#0b1528">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="bg-orb bg-orb-a" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-b" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- 상단 공용 헤더 -->
+    <header class="topbar">
+      <div class="brand-group">
+        <a class="brand-link" href="https://donhanip.kr/" target="_blank" rel="noopener">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>AI태식이네 · 돈 한입</span>
+        </a>
+        <span class="badge-free">무료 · 오프라인 100%</span>
+      </div>
+      <div class="top-controls">
+        <span class="best-pill" id="top-best-pill">최고 기록 <strong id="top-best-grade">도전 전</strong></span>
+        <button type="button" class="sound-btn" id="btn-sound" aria-pressed="true" aria-label="효과음 켜기 또는 끄기">
+          <span class="sound-icon" id="sound-icon" aria-hidden="true">🔊</span>
+          <span id="sound-label">효과음 ON</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-stage">
+      <!-- 1. 시작 화면 (프리셋 선택) -->
+      <section class="panel view-start" id="view-start" aria-labelledby="hero-title">
+        <div class="hero-eyebrow-row">
+          <span class="eyebrow">2026 세법·직장인 현실 생존 게임</span>
+          <span class="eyebrow eyebrow-gold">로그인·개인정보 0건</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-title">
+          내 월급의 마지막 <span class="accent-mint">30일</span>
+        </h1>
+        <p class="hero-lead">
+          월급날 통장에 찍힌 돈, 과연 다음 달까지 버틸 수 있을까?
+          <strong>청첩장·야근 택시·보일러 동파·2026 절세 찬스</strong> 사이에서
+          <span class="text-mint">잔고</span>·<span class="text-coral">멘탈</span>·<span class="text-gold">절세방어력</span>을 지키며 30일을 완주하세요!
+        </p>
+
+        <div class="preset-section" role="group" aria-label="세후 월급 프리셋 선택">
+          <div class="section-label">1. 내 세후 월급 캐릭터를 고르세요</div>
+          <div class="preset-grid" id="preset-grid">
+            <button type="button" class="preset-card" data-preset="rookie" aria-pressed="false">
+              <div class="preset-head">
+                <span class="preset-tag tag-coral">하드코어</span>
+                <span class="preset-salary">세후 220만</span>
+              </div>
+              <strong class="preset-name">사회초년생</strong>
+              <p class="preset-desc">고정비 70만 선차감 → 가용 <strong>150만 원</strong> 시작. 한 번의 방심이 파산!</p>
+            </button>
+
+            <button type="button" class="preset-card is-selected" data-preset="standard" aria-pressed="true">
+              <div class="preset-head">
+                <span class="preset-tag tag-mint">인기 추천</span>
+                <span class="preset-salary">세후 260만</span>
+              </div>
+              <strong class="preset-name">평균 직장인</strong>
+              <p class="preset-desc">고정비 80만 선차감 → 가용 <strong>180만 원</strong> 시작. 가장 현실적인 줄타기!</p>
+            </button>
+
+            <button type="button" class="preset-card" data-preset="manager" aria-pressed="false">
+              <div class="preset-head">
+                <span class="preset-tag tag-gold">절세 방어전</span>
+                <span class="preset-salary">세후 350만</span>
+              </div>
+              <strong class="preset-name">대리·과장</strong>
+              <p class="preset-desc">고정비 145만 선차감 → 가용 <strong>205만 원</strong> 시작. 경조사·세금 폭탄 급증!</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="start-cta-wrap">
+          <button type="button" class="btn btn-primary btn-hero" id="btn-start-game">
+            <span>DAY 1 월급날 출근하기</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="control-hint">카드 좌/우 스와이프 · 버튼 터치 · 키보드 <kbd>←</kbd> <kbd>→</kbd> 지원</p>
+        </div>
+
+        <div class="intro-features">
+          <div class="feat-item">
+            <span class="feat-icon" aria-hidden="true">💳</span>
+            <div>
+              <strong>30일 현실 시나리오</strong>
+              <p>월세 세액공제·IRP·신용카드 25%·자동차세 연납까지 2026 법령 그대로 반영</p>
+            </div>
+          </div>
+          <div class="feat-item">
+            <span class="feat-icon" aria-hidden="true">📉</span>
+            <div>
+              <strong>잔고·멘탈·절세 3대 게이지</strong>
+              <p>잔고 0원 또는 멘탈 0 도달 시 즉시 중도 파산! 극단적 절약도 번아웃 주의</p>
+            </div>
+          </div>
+          <div class="feat-item">
+            <span class="feat-icon" aria-hidden="true">📸</span>
+            <div>
+              <strong>9:16 스토리 &amp; 1:1 피드 카드</strong>
+              <p>30일 잔고 그래프·생존 등급·맞춤 절세 팁이 담긴 PNG 카드 1탭 저장</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 플레이 화면 (30일 생존 게임) -->
+      <section class="panel view-play" id="view-play" hidden aria-label="월급 30일 생존 진행 화면">
+        <!-- 상단 실시간 뱅킹 HUD -->
+        <div class="hud-panel">
+          <div class="hud-top-row">
+            <div class="day-badge-wrap">
+              <span class="day-badge" id="hud-day">DAY 01 / 30</span>
+              <span class="weekday-pill" id="hud-weekday">월요일</span>
+              <span class="preset-mini" id="hud-preset-name">평균 직장인</span>
+            </div>
+            <button type="button" class="btn-abort" id="btn-abort-home">처음으로</button>
+          </div>
+
+          <div class="day-progress-track" aria-hidden="true">
+            <div class="day-progress-fill" id="day-progress-fill"></div>
+          </div>
+
+          <!-- 실시간 롤링 잔고 디스플레이 -->
+          <div class="balance-stage" id="balance-stage">
+            <div class="balance-label-row">
+              <span class="balance-caption">내 통장 실시간 잔고</span>
+              <span class="delta-pop" id="delta-cash" aria-live="polite"></span>
+            </div>
+            <div class="balance-amount" id="hud-balance">₩1,800,000</div>
+            <div class="balance-sub" id="hud-balance-sub">세후 260만 중 고정비 80만 선차감 · 일일 기본 생활비 -₩15,000</div>
+          </div>
+
+          <!-- 3대 게이지 바 -->
+          <div class="gauges-grid">
+            <div class="gauge-box" id="gauge-box-cash">
+              <div class="gauge-head">
+                <span class="gauge-name">💵 잔고율</span>
+                <strong class="gauge-val" id="gauge-val-cash">100%</strong>
+              </div>
+              <div class="gauge-track">
+                <div class="gauge-fill fill-mint" id="gauge-fill-cash"></div>
+              </div>
+            </div>
+
+            <div class="gauge-box" id="gauge-box-mental">
+              <div class="gauge-head">
+                <span class="gauge-name">❤️ 멘탈 <span class="mini-delta" id="delta-mental"></span></span>
+                <strong class="gauge-val" id="gauge-val-mental">75</strong>
+              </div>
+              <div class="gauge-track">
+                <div class="gauge-fill fill-coral" id="gauge-fill-mental"></div>
+              </div>
+            </div>
+
+            <div class="gauge-box" id="gauge-box-tax">
+              <div class="gauge-head">
+                <span class="gauge-name">🛡️ 절세력 <span class="mini-delta" id="delta-tax"></span></span>
+                <strong class="gauge-val" id="gauge-val-tax">20</strong>
+              </div>
+              <div class="gauge-track">
+                <div class="gauge-fill fill-gold" id="gauge-fill-tax"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 스와이프 이벤트 카드 스테이지 -->
+        <div class="card-stage" id="card-stage">
+          <article class="event-card" id="event-card" aria-live="polite">
+            <div class="swipe-stamp stamp-left" id="stamp-left" aria-hidden="true">← 왼쪽 선택</div>
+            <div class="swipe-stamp stamp-right" id="stamp-right" aria-hidden="true">오른쪽 선택 →</div>
+
+            <div class="event-meta">
+              <span class="event-cat" id="event-cat">고정비</span>
+              <span class="event-tax-badge" id="event-tax-badge" hidden>🛡️ 2026 세법 찬스</span>
+            </div>
+
+            <div class="event-visual-row">
+              <div class="event-icon-frame" id="event-icon-frame" aria-hidden="true"></div>
+              <div class="event-title-wrap">
+                <h2 class="event-title" id="event-title">이벤트 불러오는 중...</h2>
+                <p class="event-subtitle" id="event-subtitle"></p>
+              </div>
+            </div>
+
+            <p class="event-body" id="event-body"></p>
+
+            <div class="swipe-hint-bar" id="swipe-hint-bar">
+              <span>← 좌로 밀기</span>
+              <span class="swipe-dots" aria-hidden="true">•••</span>
+              <span>우로 밀기 →</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- 2지선다 선택 버튼 영역 -->
+        <div class="choice-dock" id="choice-dock" role="group" aria-label="오늘의 선택지">
+          <button type="button" class="choice-btn choice-left" id="btn-choice-left">
+            <span class="choice-dir">← 선택 A <kbd>←</kbd></span>
+            <strong class="choice-label" id="choice-left-label"></strong>
+            <span class="choice-hint" id="choice-left-hint"></span>
+          </button>
+
+          <button type="button" class="choice-btn choice-right" id="btn-choice-right">
+            <span class="choice-dir">선택 B → <kbd>→</kbd></span>
+            <strong class="choice-label" id="choice-right-label"></strong>
+            <span class="choice-hint" id="choice-right-hint"></span>
+          </button>
+        </div>
+
+        <!-- 선택 직후 데일리 영수증 피드백 -->
+        <div class="receipt-card" id="receipt-card" hidden aria-live="polite">
+          <div class="receipt-head">
+            <span class="receipt-kicker" id="receipt-kicker">DAY 01 결산 영수증</span>
+            <span class="receipt-badge" id="receipt-badge">방어 성공</span>
+          </div>
+          <p class="receipt-outcome" id="receipt-outcome"></p>
+          <div class="receipt-chips" id="receipt-chips"></div>
+          <div class="receipt-tip-box" id="receipt-tip-box" hidden>
+            <strong class="receipt-tip-label">📌 2026 세법·생활 팩트</strong>
+            <p class="receipt-tip-text" id="receipt-tip-text"></p>
+          </div>
+          <button type="button" class="btn btn-primary btn-next-day" id="btn-next-day">
+            <span>다음 날로 넘어가기</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. 결과 + 바이럴 공유 카드(9:16 & 1:1) + 계산기 퍼널 화면 -->
+      <section class="panel view-result" id="view-result" hidden aria-labelledby="res-grade-title">
+        <div class="result-hero" id="result-hero">
+          <div class="result-grade-ring" id="res-grade-ring">
+            <span class="result-grade-letter" id="res-grade-letter">S</span>
+          </div>
+          <span class="result-grade-kicker" id="res-grade-kicker">30일 생존 완주</span>
+          <h2 class="result-grade-title" id="res-grade-title">절약의 신</h2>
+          <p class="result-meme-line" id="res-meme-line"></p>
+        </div>
+
+        <!-- 핵심 4대 통계 -->
+        <div class="result-stats-grid">
+          <div class="stat-tile">
+            <span class="stat-label">생존 일수</span>
+            <strong class="stat-num" id="res-days">30 / 30일</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">최종 잔고</span>
+            <strong class="stat-num text-mint" id="res-cash">₩0</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">최종 멘탈</span>
+            <strong class="stat-num text-coral" id="res-mental">0 / 100</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">절세방어력</span>
+            <strong class="stat-num text-gold" id="res-tax">0 / 100</strong>
+          </div>
+        </div>
+
+        <!-- 맞춤 절세 팁 요약 -->
+        <div class="insight-box">
+          <div class="insight-head">
+            <span class="insight-badge">🛡️ 내 플레이 맞춤 2026 절세 진단</span>
+            <strong class="insight-refund" id="res-est-refund">연말 절세 보너스 포인트 +0</strong>
+          </div>
+          <ul class="insight-list" id="res-tips-list"></ul>
+        </div>
+
+        <!-- 바이럴 공유 카드 2종 (9:16 스토리 & 1:1 피드) -->
+        <div class="share-studio">
+          <div class="share-head">
+            <h3>📸 결과 카드 1탭 저장 · 친구에게 공유</h3>
+            <div class="ratio-tabs" role="tablist" aria-label="공유 카드 비율 선택">
+              <button type="button" class="ratio-tab is-active" id="tab-story" role="tab" aria-selected="true">9:16 인스타 스토리</button>
+              <button type="button" class="ratio-tab" id="tab-feed" role="tab" aria-selected="false">1:1 피드·카톡</button>
+            </div>
+          </div>
+
+          <div class="canvas-preview-frame" id="canvas-preview-frame">
+            <canvas id="canvas-story" width="1080" height="1920" aria-label="9:16 인스타 스토리 생존 결과 카드"></canvas>
+            <canvas id="canvas-feed" width="1080" height="1080" hidden aria-label="1:1 피드 생존 결과 카드"></canvas>
+          </div>
+
+          <div class="share-actions">
+            <button type="button" class="btn btn-primary" id="btn-download-story">9:16 스토리 저장 (1080×1920)</button>
+            <button type="button" class="btn btn-gold" id="btn-download-feed">1:1 피드 저장 (1080×1080)</button>
+            <button type="button" class="btn btn-ghost" id="btn-copy-summary">텍스트 결과 복사</button>
+            <button type="button" class="btn btn-ghost" id="btn-native-share" hidden>모바일 바로 공유</button>
+          </div>
+          <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <!-- 수익화 내부 퍼널: 내 상황에 딱 맞는 돈 한입 계산기 연결 -->
+        <div class="funnel-section">
+          <div class="funnel-head">
+            <span class="funnel-kicker">실제 내 환급액은 얼마일까?</span>
+            <h3>플레이 중 마주친 세금, 무료 계산기로 1원 오차 확인</h3>
+          </div>
+          <div class="funnel-list" id="funnel-list"></div>
+        </div>
+
+        <div class="result-footer-actions">
+          <button type="button" class="btn btn-primary" id="btn-retry-same">같은 월급으로 재도전</button>
+          <button type="button" class="btn btn-ghost" id="btn-back-presets">다른 월급 프리셋 고르기</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>기준일: 2026년 12월 11일 현행 법령 (소득세법·조세특례제한법·지방세법) · 단순 체험용 시뮬레이션이며 개별 세무 자문이 아닙니다.</p>
+      <p>
+        <a href="https://donhanip.kr/tools/" target="_blank" rel="noopener">AI태식이네 돈 한입 무료 계산기 전체 보기</a>
+        <span aria-hidden="true"> · </span>
+        <a href="https://donhanip.kr/tools/tax-quiz/" target="_blank" rel="noopener">60초 절세 퀴즈 챌린지</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
